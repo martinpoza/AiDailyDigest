@@ -1,0 +1,26 @@
+[
+  {
+    "name": "BBC World",
+    "type": "rss",
+    "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "maxItems": 15
+  },
+  {
+    "name": "Al Jazeera",
+    "type": "rss",
+    "url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "maxItems": 15
+  },
+  {
+    "name": "ScienceDaily: Plants & Animals",
+    "type": "rss",
+    "url": "https://www.sciencedaily.com/rss/plants_animals.xml",
+    "maxItems": 5
+  },
+  {
+    "name": "ScienceDaily: Geology",
+    "type": "rss",
+    "url": "https://www.sciencedaily.com/rss/earth_climate/geology.xml",
+    "maxItems": 5
+  }
+]

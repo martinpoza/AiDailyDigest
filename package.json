@@ -1,0 +1,25 @@
+{
+  "name": "aidailydigest",
+  "version": "1.0.0",
+  "description": "Every morning: Berlin weather, world news (Ukraine, Taiwan, Yemen) and nature science, summarized by a free local AI ([Ollama](https://ollama.com)) and sent to my email.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "fetch": "node fetchers.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/martinpoza/AiDailyDigest.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/martinpoza/AiDailyDigest/issues"
+  },
+  "homepage": "https://github.com/martinpoza/AiDailyDigest#readme",
+  "dependencies": {
+    "rss-parser": "^3.13.0"
+  }
+}
