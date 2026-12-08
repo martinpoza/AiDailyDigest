@@ -1,0 +1,8 @@
+# Libraries downloaded by npm
+node_modules/
+
+# Secret settings (your Gmail password will live here). Never upload!
+.env
+
+# The daily digests: personal, keep them on your PC only
+digests/
