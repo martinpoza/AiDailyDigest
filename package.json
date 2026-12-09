@@ -22,6 +22,8 @@
   },
   "homepage": "https://github.com/martinpoza/AiDailyDigest#readme",
   "dependencies": {
+    "marked": "^18.4.1",
+    "nodemailer": "^10.6.5",
     "rss-parser": "^3.13.0"
   }
 }
