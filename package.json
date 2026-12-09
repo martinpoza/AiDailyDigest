@@ -7,7 +7,9 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "fetch": "node fetchers.js",
     "summarize": "node summarize.js",
-    "digest": "node digest.js"
+    "digest": "node digest.js",
+    "email": "node email.js",
+    "start": "node index.js"
   },
   "repository": {
     "type": "git",
