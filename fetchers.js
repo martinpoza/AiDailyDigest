@@ -25,6 +25,21 @@ export async function fetchRSS(url, maxItems = 5) {
   }));
 }
 
+// The weather service describes the weather with numbers (WMO codes).
+// This dictionary translates each number into words: WEATHER_WORDS[61] -> "light rain"
+const WEATHER_WORDS = {
+  0: "clear sky", 1: "mostly clear", 2: "partly cloudy", 3: "overcast",
+  45: "fog", 48: "freezing fog",
+  51: "light drizzle", 53: "drizzle", 55: "heavy drizzle",
+  56: "freezing drizzle", 57: "heavy freezing drizzle",
+  61: "light rain", 63: "rain", 65: "heavy rain",
+  66: "freezing rain", 67: "heavy freezing rain",
+  71: "light snow", 73: "snow", 75: "heavy snow", 77: "snow grains",
+  80: "light showers", 81: "showers", 82: "violent showers",
+  85: "snow showers", 86: "heavy snow showers",
+  95: "thunderstorm", 96: "thunderstorm with hail", 99: "thunderstorm with heavy hail",
+};
+
 // Only run this part when the file is started directly (npm run fetch).
 if (import.meta.main) {
   // Read our list of sources.
