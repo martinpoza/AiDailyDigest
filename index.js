@@ -1,12 +1,14 @@
 import { makeDigest } from "./digest.js";
 import { sendEmail } from "./email.js";
+import { buildEmailHtml } from "./template.js";
 
-// The full daily run: build the digest, then email it.
+// The full daily run: build the digest, design the email, send it.
 const start = Date.now();
-const { subject, markdown, filePath } = await makeDigest();
-console.log(`\n✅ Digest saved to ${filePath}`);
+const digest = await makeDigest();
+console.log(`\n✅ Digest saved to ${digest.filePath}`);
 
-await sendEmail(subject, markdown);
+const html = buildEmailHtml(digest);
+await sendEmail(digest.subject, digest.markdown, html);
 
 const minutes = ((Date.now() - start) / 60000).toFixed(1);
 console.log(`🎉 Done in ${minutes} min`);

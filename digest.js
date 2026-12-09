@@ -20,6 +20,8 @@ async function collectSummaries(sources) {
         sections.push({
           name: source.name,
           type: source.type,
+          city: source.city,             // only weather sources have these two,
+          weather: items[0]?.weather,     // for the others they stay empty (undefined)
           summary,
           links: items.map((item) => item.url),
         });
@@ -84,7 +86,11 @@ export async function makeDigest() {
   const filePath = `digests/${date}.md`;
   fs.writeFileSync(filePath, markdown);
 
-  return { subject, markdown, filePath };
+  // Also save the raw data, so the email can be rebuilt later without running the AI again.
+  const data = { date, subject, intro, sections };
+  fs.writeFileSync(`digests/${date}.json`, JSON.stringify(data, null, 2));
+
+  return { ...data, markdown, filePath };
 }
 
 // Only run this part when the file is started directly (npm run digest).

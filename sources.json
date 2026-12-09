@@ -2,8 +2,16 @@
   {
     "name": "Berlin weather",
     "type": "weather",
+    "city": "Berlin",
     "latitude": 52.52,
     "longitude": 13.41
+  },
+  {
+    "name": "Madrid weather",
+    "type": "weather",
+    "city": "Madrid",
+    "latitude": 40.42,
+    "longitude": -3.70
   },
   {
     "name": "BBC World",

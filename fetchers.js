@@ -41,13 +41,13 @@ const WEATHER_WORDS = {
 };
 // Gets today's forecast for a place and returns it as ONE item,
 // in the same shape as the RSS articles: [{ title, content, url, date }]
-export async function fetchWeather(latitude, longitude) {
+export async function fetchWeather(latitude, longitude, city) {
   // Build the question, piece by piece. "+" glues texts together.
   const url =
     "https://api.open-meteo.com/v1/forecast" +
     `?latitude=${latitude}&longitude=${longitude}` +
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,rain_sum,snowfall_sum" +
-    "&timezone=Europe%2FBerlin&forecast_days=1";
+    "&timezone=auto&forecast_days=1";   // auto = the time zone of those coordinates
 
   const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
   if (!response.ok) {
@@ -64,6 +64,7 @@ export async function fetchWeather(latitude, longitude) {
     chanceOfRain: today.precipitation_probability_max[0],
     rain: today.rain_sum[0],
     snow: today.snowfall_sum[0],
+    code: today.weather_code[0],   // the number itself, so the email design can use it
   };
 
   // Write it as a sentence. Rain and snow only appear if there is any.
@@ -72,12 +73,13 @@ export async function fetchWeather(latitude, longitude) {
   if (weather.rain > 0) text += ` Rain: ${weather.rain} mm.`;
   if (weather.snow > 0) text += ` Snow: ${weather.snow} cm.`;
 
-  return [{ title: "Today in Berlin", content: text, url: "https://open-meteo.com", date: today.time[0] }];
+  // "weather" also hands over the raw numbers, so the email can show them in big letters.
+  return [{ title: `Today in ${city}`, content: text, url: "https://open-meteo.com", date: today.time[0], weather }];
 }
 // Looks at a source's "type" and calls the right fetcher for it.
 export async function fetchSource(source) {
   if (source.type === "rss") return fetchRSS(source.url, source.maxItems);
-  if (source.type === "weather") return fetchWeather(source.latitude, source.longitude);
+  if (source.type === "weather") return fetchWeather(source.latitude, source.longitude, source.city);
   throw new Error(`unknown source type "${source.type}"`);
 }
 // Only run this part when the file is started directly (npm run fetch).
