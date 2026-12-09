@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "fetch": "node fetchers.js",
-    "summarize": "node summarize.js"
+    "summarize": "node summarize.js",
+    "digest": "node digest.js"
   },
   "repository": {
     "type": "git",
