@@ -1,21 +1,21 @@
 [
-{
+  {
     "name": "Berlin weather",
     "type": "weather",
     "latitude": 52.52,
-    "longitude": 13.41  
+    "longitude": 13.41
   },
   {
     "name": "BBC World",
     "type": "rss",
     "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
-    "maxItems": 15
+    "maxItems": 3
   },
   {
     "name": "Al Jazeera",
     "type": "rss",
     "url": "https://www.aljazeera.com/xml/rss/all.xml",
-    "maxItems": 15
+    "maxItems": 3
   },
   {
     "name": "ScienceDaily: Plants & Animals",

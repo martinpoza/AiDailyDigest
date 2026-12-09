@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "fetch": "node fetchers.js"
+    "fetch": "node fetchers.js",
+    "summarize": "node summarize.js"
   },
   "repository": {
     "type": "git",
